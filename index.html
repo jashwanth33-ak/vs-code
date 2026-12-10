@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b2c" />
+    <meta
+      name="description"
+      content="ReliefOps emergency supply coordination dashboard prototype."
+    />
+    <title>ReliefOps — Emergency coordination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="ReliefOps home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M13.5 4h5v9.5H28v5h-9.5V28h-5v-9.5H4v-5h9.5z" /></svg>
+          </span>
+          <span class="brand-name">relief<span>ops</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview" aria-current="page">
+            <span class="nav-icon">◫</span><span>Overview</span>
+          </a>
+          <a class="nav-link" href="#map-panel">
+            <span class="nav-icon">⌖</span><span>Live operations</span><span class="nav-count">4</span>
+          </a>
+          <a class="nav-link" href="#requests-panel">
+            <span class="nav-icon">▤</span><span>Supply requests</span>
+          </a>
+          <a class="nav-link" href="#fleet-panel">
+            <span class="nav-icon">⌁</span><span>Fleet &amp; routes</span>
+          </a>
+          <a class="nav-link" href="#agents-panel">
+            <span class="nav-icon">✳</span><span>AI coordination</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="coverage-card">
+            <div class="coverage-top"><span class="coverage-dot"></span> Network status</div>
+            <div class="coverage-title">All systems operational</div>
+            <div class="coverage-subtitle">Last sync <span id="sidebar-sync">just now</span></div>
+          </div>
+          <button class="profile-button" type="button" aria-label="Signed in as Maya Chen">
+            <span class="avatar">MC</span>
+            <span class="profile-copy"><strong>Maya Chen</strong><small>Regional coordinator</small></span>
+            <span class="profile-menu">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Operations</span><span class="crumb-separator">/</span><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="demo-badge"><span></span> DEMO ENVIRONMENT</div>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+              <i></i>
+            </button>
+            <button class="help-button" type="button" id="help-button">Help center <span>↗</span></button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="live-pulse"></span> RESPONSE ACTIVE <span class="eyebrow-divider">·</span> MON, OCT 21</div>
+            <h1>Good morning, Maya <span class="wave">✳</span></h1>
+            <p class="page-subtitle">Here’s what’s happening across your response network.</p>
+          </div>
+          <div class="heading-actions">
+            <label class="region-select-wrap">
+              <span class="sr-only">Select response region</span>
+              <select id="region-select">
+                <option value="river">Lower River District</option>
+                <option value="coastal">Coastal North</option>
+                <option value="highland">Highland County</option>
+              </select>
+              <span class="select-chevron">⌄</span>
+            </label>
+            <button class="button button-primary" type="button" id="new-request-button"><span>＋</span> New request</button>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Response summary">
+          <article class="metric-card">
+            <div class="metric-top"><span>People affected</span><span class="metric-icon coral-icon">⌁</span></div>
+            <div class="metric-value" id="people-affected">24,860</div>
+            <div class="metric-foot"><span class="trend-up">↑ 12%</span> <span>vs. yesterday</span></div>
+            <div class="sparkline spark-coral" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 24 C12 20 12 23 23 18 S38 22 48 14 62 18 73 12 84 15 96 7 110 9 120 2" /></svg></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Open supply requests</span><span class="metric-icon amber-icon">▤</span></div>
+            <div class="metric-value" id="open-requests">38</div>
+            <div class="metric-foot"><span class="trend-warn">9 high priority</span> <span>awaiting fulfillment</span></div>
+            <div class="sparkline spark-amber" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 23 C12 18 18 25 28 16 S42 22 54 12 69 17 78 9 90 14 102 5 112 8 120 1" /></svg></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Deliveries in progress</span><span class="metric-icon blue-icon">⌖</span></div>
+            <div class="metric-value" id="deliveries-in-progress">14</div>
+            <div class="metric-foot"><span class="trend-blue">6 arriving soon</span> <span>next 2 hours</span></div>
+            <div class="sparkline spark-blue" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 22 C13 19 14 24 27 16 S41 18 51 12 64 16 77 9 92 14 102 7 112 8 120 3" /></svg></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Route safety</span><span class="metric-icon green-icon">⌁</span></div>
+            <div class="metric-value">87<span class="metric-unit">%</span></div>
+            <div class="metric-foot"><span class="trend-green">↑ 5%</span> <span>routes currently safe</span></div>
+            <div class="sparkline spark-green" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 23 C12 20 18 22 28 15 S43 19 55 11 67 15 78 8 92 12 101 5 112 6 120 2" /></svg></div>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel map-panel" id="map-panel">
+            <div class="panel-heading map-heading">
+              <div><h2>Response map</h2><p>Live field activity across the region</p></div>
+              <div class="map-heading-actions">
+                <span class="updated-label"><span class="small-live"></span> Updating live</span>
+                <button class="icon-button refresh-button" id="refresh-button" type="button" aria-label="Refresh map">↻</button>
+                <button class="more-button" type="button" aria-label="More map options">···</button>
+              </div>
+            </div>
+            <div class="map-canvas">
+              <div class="map-wash"></div>
+              <svg class="map-art" viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic map with supply hubs, relief deliveries, and affected areas">
+                <defs>
+                  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#dbe4df" stroke-width=".6" /></pattern>
+                  <pattern id="flood-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#e7f3f5" /><path d="M0 0V9" stroke="#c8e3e7" stroke-width="2" /></pattern>
+                </defs>
+                <rect width="720" height="380" fill="#f3f5ed" />
+                <rect width="720" height="380" fill="url(#grid)" />
+                <path d="M565-8c-27 56-3 91-25 125-19 29-8 47-31 70-20 21-10 48-37 73-25 23-25 61-41 120h301V-8z" fill="#e1eff0" />
+                <path d="M0 300c56-30 74-11 110-35 42-27 44-69 82-81s45 5 71-23 27-60 61-67 58 13 83-16 42-40 73-40" fill="none" stroke="#e0e7dc" stroke-width="22" stroke-linecap="round" />
+                <path d="M0 300c56-30 74-11 110-35 42-27 44-69 82-81s45 5 71-23 27-60 61-67 58 13 83-16 42-40 73-40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7" />
+                <path d="M42 20l22 4 6 13-9 13-18-2-8-14zm194 28 12 4 4 10-10 8-11-6zm160 30 25 6 7 13-10 13-25-3-9-13zm-312 108 16 6 3 12-15 10-13-7zm348 76 18 5 6 13-12 12-20-6-4-13z" fill="#e8ece4" stroke="#dbe2d9" />
+                <path d="M390 34C347 90 341 120 295 155c-33 25-43 50-83 62-42 12-44 62-94 95" fill="none" stroke="#4d8c84" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" />
+                <path d="M390 34C416 83 448 95 451 145c2 35 35 59 19 92-10 22-35 44-27 88" fill="none" stroke="#5b83b2" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" />
+                <path d="M389 34C325 91 303 92 293 144c-8 43-42 48-43 103" fill="none" stroke="#d59452" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" />
+                <path d="M235 111c25-20 54-22 70-6s13 45-6 63c-18 17-44 23-62 7s-19-43-2-64z" fill="url(#flood-hatch)" stroke="#94c6cd" stroke-width="1.5" />
+                <path d="M438 204c18-19 42-18 54-4s10 33-5 48-38 15-51 2-13-31 2-46z" fill="url(#flood-hatch)" stroke="#94c6cd" stroke-width="1.5" />
+                <path d="M111 256c19-20 39-17 49-2s7 30-7 42-34 11-45 0-11-26 3-40z" fill="url(#flood-hatch)" stroke="#94c6cd" stroke-width="1.5" />
+                <g transform="translate(390 34)"><circle r="13" fill="#e8f3ec" /><circle r="8" fill="#287c56" /><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="2" /></g>
+                <g transform="translate(203 212)"><circle r="13" fill="#e8f3ec" /><circle r="8" fill="#287c56" /><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="2" /></g>
+                <g transform="translate(490 291)"><circle r="13" fill="#e8f3ec" /><circle r="8" fill="#287c56" /><path d="M-3 0h6M0-3v6" stroke="#fff" stroke-width="2" /></g>
+                <g transform="translate(302 145)"><circle r="12" fill="#fff0df" /><circle r="7" fill="#d78a37" /><path d="M0-3v4m0 3v.5" stroke="#fff" stroke-width="2" stroke-linecap="round" /></g>
+                <g transform="translate(462 220)"><circle r="12" fill="#fff0df" /><circle r="7" fill="#d78a37" /><path d="M0-3v4m0 3v.5" stroke="#fff" stroke-width="2" stroke-linecap="round" /></g>
+                <g transform="translate(365 102)"><circle r="10" fill="#fff" stroke="#83a6cf" stroke-width="2" /><path d="M-4-3h8v6h-8zM-5 0h10" fill="none" stroke="#567ca8" stroke-width="1.4" /></g>
+                <g transform="translate(276 246)"><circle r="10" fill="#fff" stroke="#83a6cf" stroke-width="2" /><path d="M-4-3h8v6h-8zM-5 0h10" fill="none" stroke="#567ca8" stroke-width="1.4" /></g>
+                <g transform="translate(453 135)"><circle r="10" fill="#fff" stroke="#83a6cf" stroke-width="2" /><path d="M-4-3h8v6h-8zM-5 0h10" fill="none" stroke="#567ca8" stroke-width="1.4" /></g>
+                <circle cx="351" cy="188" r="5" fill="#428b75" stroke="#fff" stroke-width="2" />
+                <circle cx="260" cy="170" r="5" fill="#6488ae" stroke="#fff" stroke-width="2" />
+                <circle cx="413" cy="188" r="5" fill="#cc8a47" stroke="#fff" stroke-width="2" />
+                <text x="390" y="15" class="map-label">NORTH DEPOT</text>
+                <text x="203" y="193" class="map-label">WEST HUB</text>
+                <text x="491" y="318" class="map-label">SOUTH HUB</text>
+                <text x="260" y="163" class="map-town">Millhaven</text>
+                <text x="350" y="180" class="map-town">Riverton</text>
+                <text x="416" y="181" class="map-town">Eastbank</text>
+                <text x="463" y="127" class="map-town">Oakridge</text>
+                <text x="500" y="65" class="river-label">E A S T  R I V E R</text>
+              </svg>
+              <div class="map-zoom"><button type="button" aria-label="Zoom in">＋</button><button type="button" aria-label="Zoom out">−</button></div>
+              <div class="map-legend">
+                <span><i class="legend-dot hub-dot"></i>Supply hub</span>
+                <span><i class="legend-dot truck-dot"></i>In transit</span>
+                <span><i class="legend-dot alert-dot"></i>Affected area</span>
+              </div>
+              <div class="map-note">Schematic map · simulated conditions</div>
+            </div>
+            <div class="map-footer">
+              <div class="map-stat"><span class="map-stat-icon safe-icon">✓</span><span><strong>12</strong><small>Safe routes</small></span></div>
+              <div class="map-stat"><span class="map-stat-icon blocked-icon">!</span><span><strong>3</strong><small>Routes blocked</small></span></div>
+              <div class="map-stat"><span class="map-stat-icon hub-stat-icon">⌂</span><span><strong>6</strong><small>Active supply hubs</small></span></div>
+              <button class="text-button" type="button" id="route-details-button">View route details <span>→</span></button>
+            </div>
+          </article>
+
+          <aside class="panel agent-panel" id="agents-panel">
+            <div class="panel-heading">
+              <div><h2>AI coordination</h2><p>Specialized agents working together</p></div>
+              <button class="more-button" type="button" aria-label="More coordination options">···</button>
+            </div>
+            <div class="coordination-status"><span class="coordination-pulse"></span><span>Coordinating response</span><span class="status-time">Updated 2m ago</span></div>
+            <div class="agent-list">
+              <article class="agent-item">
+                <span class="agent-avatar weather-avatar">☁</span>
+                <div class="agent-info"><strong>Weather monitor</strong><span>Heavy rain easing by 14:00</span></div>
+                <span class="agent-state state-monitoring">Monitoring</span>
+              </article>
+              <article class="agent-item">
+                <span class="agent-avatar route-avatar">⌖</span>
+                <div class="agent-info"><strong>Route planner</strong><span>Rerouted 2 deliveries via Hwy 8</span></div>
+                <span class="agent-state state-updated">Updated</span>
+              </article>
+              <article class="agent-item">
+                <span class="agent-avatar supply-avatar">▤</span>
+                <div class="agent-info"><strong>Supply matcher</strong><span>12,400 units available nearby</span></div>
+                <span class="agent-state state-ready">Ready</span>
+              </article>
+              <article class="agent-item">
+                <span class="agent-avatar dispatch-avatar">↗</span>
+                <div class="agent-info"><strong>Dispatch coordinator</strong><span>Awaiting approval for 3 orders</span></div>
+                <span class="agent-state state-pending">Review</span>
+              </article>
+            </div>
+            <div class="recommendation">
+              <div class="recommendation-heading"><span class="sparkle">✳</span> RECOMMENDED ACTION <span class="priority-pill">HIGH PRIORITY</span></div>
+              <p>Redirect <strong>2 water deliveries</strong> to Eastbank. Current route is at risk due to rising river levels.</p>
+              <div class="recommendation-meta"><span>◷ &nbsp; 8 min ago</span><span>Confidence <strong>94%</strong></span></div>
+              <button class="button button-recommend" id="review-plan-button" type="button">Review response plan <span>→</span></button>
+            </div>
+            <div class="agent-footnote"><span>✳</span> AI recommendations require coordinator approval.</div>
+          </aside>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel requests-panel" id="requests-panel">
+            <div class="panel-heading">
+              <div><h2>Priority requests</h2><p>Needs requiring attention</p></div>
+              <button class="text-button" type="button" id="all-requests-button">View all <span>→</span></button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>LOCATION</th><th>SUPPLY NEEDED</th><th>PRIORITY</th><th>REQUESTED</th><th></th></tr></thead>
+                <tbody id="requests-table-body">
+                  <tr><td><span class="location-name">Eastbank Shelter</span><span class="location-sub">East River District</span></td><td><span class="supply-cell"><i class="supply-symbol water-symbol">◌</i> Drinking water <small>× 2,400 L</small></span></td><td><span class="priority priority-critical"><i></i> Critical</span></td><td>12 min ago</td><td><button class="row-action" type="button" aria-label="View Eastbank Shelter request">→</button></td></tr>
+                  <tr><td><span class="location-name">Millhaven Clinic</span><span class="location-sub">West River District</span></td><td><span class="supply-cell"><i class="supply-symbol med-symbol">✚</i> Medical kits <small>× 180 units</small></span></td><td><span class="priority priority-high"><i></i> High</span></td><td>28 min ago</td><td><button class="row-action" type="button" aria-label="View Millhaven Clinic request">→</button></td></tr>
+                  <tr><td><span class="location-name">Riverside Community</span><span class="location-sub">South River District</span></td><td><span class="supply-cell"><i class="supply-symbol food-symbol">⌁</i> Food packs <small>× 650 packs</small></span></td><td><span class="priority priority-high"><i></i> High</span></td><td>41 min ago</td><td><button class="row-action" type="button" aria-label="View Riverside Community request">→</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel fleet-panel" id="fleet-panel">
+            <div class="panel-heading">
+              <div><h2>Fleet overview</h2><p>Vehicle activity at a glance</p></div>
+              <button class="more-button" type="button" aria-label="More fleet options">···</button>
+            </div>
+            <div class="fleet-summary">
+              <div class="fleet-number"><strong>28</strong><span>Total vehicles</span></div>
+              <div class="fleet-availability"><div class="availability-bar"><i></i><i></i><i></i></div><span>Fleet availability <strong>82%</strong></span></div>
+            </div>
+            <div class="fleet-status-list">
+              <div><span class="fleet-status-label"><i class="fleet-dot driving-dot"></i>En route</span><strong>14</strong><span class="fleet-status-share">50%</span></div>
+              <div><span class="fleet-status-label"><i class="fleet-dot ready-dot"></i>Available</span><strong>9</strong><span class="fleet-status-share">32%</span></div>
+              <div><span class="fleet-status-label"><i class="fleet-dot service-dot"></i>At supply hubs</span><strong>5</strong><span class="fleet-status-share">18%</span></div>
+            </div>
+            <button class="fleet-link" type="button" id="fleet-details-button">Open fleet management <span>→</span></button>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span>ReliefOps <span class="footer-separator">·</span> Preparedness through coordination</span><span>Prototype data for demonstration only</span></footer>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="request-dialog">
+      <form method="dialog" id="request-form">
+        <div class="dialog-heading"><div><span class="dialog-kicker">SUPPLY COORDINATION</span><h2>Create a supply request</h2><p>Add a need to the regional response queue.</p></div><button class="dialog-close" type="submit" value="cancel" aria-label="Close dialog">×</button></div>
+        <label>Delivery location<input name="location" required maxlength="60" placeholder="e.g. Eastbank Community Center" /></label>
+        <div class="form-row">
+          <label>Supply type<select name="supply"><option>Drinking water</option><option>Medical kits</option><option>Food packs</option><option>Blankets</option><option>Hygiene kits</option></select></label>
+          <label>Quantity<input name="quantity" required type="number" min="1" max="100000" placeholder="e.g. 500" /></label>
+        </div>
+        <label>Priority<select name="priority"><option>High</option><option>Critical</option><option>Standard</option></select></label>
+        <div class="dialog-actions"><button class="button button-secondary" type="submit" value="cancel">Cancel</button><button class="button button-primary" type="submit" value="submit">Add to response queue</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="plan-dialog">
+      <form method="dialog">
+        <div class="dialog-heading"><div><span class="dialog-kicker">AI-GENERATED · HUMAN APPROVAL REQUIRED</span><h2>Eastbank route adjustment</h2><p>Review the proposed changes before confirming.</p></div><button class="dialog-close" type="submit" value="cancel" aria-label="Close dialog">×</button></div>
+        <div class="plan-route"><div class="plan-stop"><span class="plan-stop-dot start-dot"></span><div><strong>North Depot</strong><small>Current supply origin</small></div></div><div class="plan-connector"><span>Hwy 8 · 32 km · +11 min</span></div><div class="plan-stop"><span class="plan-stop-dot end-dot"></span><div><strong>Eastbank Shelter</strong><small>2,400 L drinking water</small></div></div></div>
+        <div class="plan-notice"><span>!</span><p><strong>Why this change?</strong> River levels may make the current crossing unsafe. The alternative route avoids the flagged area. Conditions are simulated for this demo.</p></div>
+        <div class="dialog-actions"><button class="button button-secondary" type="submit" value="cancel">Keep current plan</button><button class="button button-primary" id="confirm-plan-button" type="submit" value="confirm">Approve simulated plan</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
